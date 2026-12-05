@@ -482,7 +482,7 @@ function dsPanels(inner, opts = {}) {
 
 /* ---------------- sections ---------------- */
 function countTokens(s, T) {
-  return PALETTE_KEYS.length * STEPS.length + 2 + SEM_NAMES.length * 2 + SIZE_KEYS.length + WEIGHT_KEYS.length + 3 + TEXT_STYLES.length + SPACE_KEYS.length + Object.keys(s.sizing).length + RADIUS_KEYS.length + 4 + SHADOW_KEYS.length * 2 + Object.keys(s.opacity).length + 7 + Object.keys(s.layout.bp).length + Object.keys(s.zIndex).length + COMP_KEYS.reduce((a, c) => a + LIB[c].fields.length, 0);
+  return PALETTE_KEYS.length * STEPS.length + 2 + SEM_NAMES.length * 2 + SIZE_KEYS.length + WEIGHT_KEYS.length + 3 + TEXT_STYLES.length + SPACE_KEYS.length + Object.keys(s.sizing).length + RADIUS_KEYS.length + 4 + SHADOW_KEYS.length * 4 + Object.keys(s.opacity).length + 7 + Object.keys(s.layout.bp).length + Object.keys(s.zIndex).length + COMP_KEYS.reduce((a, c) => a + LIB[c].fields.length, 0);
 }
 function overviewView() {
   const s = cur(), T = tokens(), V = vres();
@@ -613,10 +613,10 @@ function shapeView() {
 }
 function elevationView() {
   const s = cur();
-  const boxes = SHADOW_KEYS.map(k => `<div class="shadow-demo" style="background:var(--color-bg-raised);box-shadow:var(--shadow-${k});color:var(--color-text-muted)">shadow.${k}</div>`).join('');
-  return head('Elevation', 'Six shadow levels for surfaces that sit above the page: 1 for cards, 2 for dropdowns, 4 for toasts, 5 for dialogs. Dark mode uses deeper shadows automatically.') +
+  const shadowSet = (name, prefix) => `<div class="panel"><h2>${name}</h2>${dsPanels(`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%">${SHADOW_KEYS.map(k => `<div class="shadow-demo" style="background:var(--color-bg-raised);box-shadow:var(--shadow-${prefix ? `${prefix}-` : ''}${k});color:var(--color-text-muted)">shadow.${prefix ? `${prefix}.` : ''}${k}</div>`).join('')}</div>`, { style: 'padding:32px' })}</div>`;
+  return head('Elevation', 'Six elevation levels are available with neutral or primary-tinted shadows. Level 1 suits cards, 2 dropdowns, 4 toasts and 5 dialogs; dark mode uses deeper shadows automatically.') +
     `<div class="panel"><h2>Shadow strength</h2><div class="row"><input class="range" type="range" min="0.3" max="2" step="0.1" data-bind="shadow.intensity" data-type="number" value="${s.shadow.intensity}" aria-label="Shadow intensity"><span class="mono" data-live="intensity">${s.shadow.intensity}×</span></div></div>
-    ${dsPanels(`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%">${boxes}</div>`, { style: 'padding:32px' })}`;
+    <div class="grid g2">${shadowSet('Neutral shadows', '')}${shadowSet('Primary-tinted shadows', 'primary')}</div>`;
 }
 function motionView() {
   const s = cur();
@@ -645,7 +645,7 @@ function compField(c, [k, label, type, options]) {
   const path = `components.${c}.${k}`;
   if (type === 'radius') return field(label, `<select class="select" data-bind="${path}">${RADIUS_KEYS.map(r => opt(r, `${r} · ${cur().radius[r] >= 9999 ? 'pill' : cur().radius[r] + 'px'}`, v)).join('')}</select>`);
   if (type === 'weight') return field(label, `<select class="select" data-bind="${path}">${WEIGHT_KEYS.map(w => opt(w, `${w} · ${cur().typography.weights[w]}`, v)).join('')}</select>`);
-  if (type === 'shadow') return field(label, `<select class="select" data-bind="${path}">${SHADOW_KEYS.map(sh => opt(sh, `shadow.${sh}`, v)).join('')}</select>`);
+  if (type === 'shadow') return field(label, `<select class="select" data-bind="${path}">${SHADOW_KEYS.map(sh => opt(sh, `shadow.${sh}`, v)).join('')}${SHADOW_KEYS.map(sh => opt(`primary.${sh}`, `shadow.primary.${sh}`, v)).join('')}</select>`);
   if (type === 'select') return field(label, `<select class="select" data-bind="${path}" data-rerender>${options.map(o => opt(o, o, v)).join('')}</select>`);
   return field(label + ' (px)', num(path, v, 'min="0" max="800"'));
 }

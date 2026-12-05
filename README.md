@@ -1,6 +1,6 @@
 # Design Bazaar
 
-Create, validate and export design systems. Start from a business brief or an image, refine colors, typography, spacing, radius, elevation, motion, layout and 17 component specs, check them against WCAG 2.2 AA, and download a Markdown spec plus token files (CSS, SCSS, Tailwind, TypeScript, W3C DTCG JSON) for React, Angular or any modern UI stack.
+Create, validate and export design systems. Start from a business brief or an image, refine colors, typography, spacing, radius, neutral or primary-tinted elevation shadows, motion, layout and 17 component specs, check them against WCAG 2.2 AA, and download a Markdown spec plus token files (CSS, SCSS, Tailwind, TypeScript, W3C DTCG JSON) for React, Angular or any modern UI stack.
 
 No framework, no dependencies, no build step needed to run it: the whole app is one `index.html`.
 

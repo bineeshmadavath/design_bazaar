@@ -497,7 +497,7 @@ select.dsb-input { appearance: none; padding-right: 36px; border-radius: var(--s
 .dsb-check.is-disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .dsb-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--color-text-default); }
 .dsb-switch input { appearance: none; margin: 0; width: var(--switch-width); height: var(--switch-height); border-radius: 999px; background: var(--color-border-strong); position: relative; cursor: pointer; flex: none; transition: background-color var(--duration-base) var(--ease-standard); }
-.dsb-switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: calc(var(--switch-height) - 4px); height: calc(var(--switch-height) - 4px); border-radius: 50%; background: #fff; box-shadow: var(--shadow-1); transition: transform var(--duration-base) var(--ease-standard); }
+.dsb-switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: calc(var(--switch-height) - 4px); height: calc(var(--switch-height) - 4px); border-radius: 50%; background: #fff; box-shadow: var(--switch-shadow); transition: transform var(--duration-base) var(--ease-standard); }
 .dsb-switch input:checked { background: var(--color-action-primary); }
 .dsb-switch input:checked::after { transform: translateX(calc(var(--switch-width) - var(--switch-height))); }
 .dsb-switch input:focus-visible, .dsb-switch.is-focus input { outline: var(--focus-ring-width) solid var(--color-border-focus); outline-offset: var(--focus-ring-offset); }
@@ -524,13 +524,13 @@ select.dsb-input { appearance: none; padding-right: 36px; border-radius: var(--s
 .dsb-tab.is-selected { color: var(--color-text-default); border-bottom-color: var(--color-action-primary); }
 .dsb-tabs--pill { border: 0; background: var(--color-bg-sunken); padding: 4px; border-radius: var(--radius-lg); display: inline-flex; }
 .dsb-tabs--pill .dsb-tab { border: 0; margin: 0; border-radius: var(--radius-md); padding: 6px 12px; }
-.dsb-tabs--pill .dsb-tab.is-selected { background: var(--color-bg-raised); box-shadow: var(--shadow-1); }
+.dsb-tabs--pill .dsb-tab.is-selected { background: var(--color-bg-raised); box-shadow: var(--tabs-shadow); }
 .dsb-backdrop { background: color-mix(in srgb, var(--color-bg-overlay) calc(var(--opacity-overlay) * 100%), transparent); padding: 28px; border-radius: var(--radius-lg); display: grid; place-items: center; width: 100%; }
 .dsb-modal { background: var(--color-bg-raised); border-radius: var(--modal-radius); box-shadow: var(--modal-shadow); padding: var(--modal-padding); width: min(100%, var(--modal-width)); color: var(--color-text-default); text-align: left; }
 .dsb-modal h3 { font-family: var(--text-h4-family); font-size: var(--text-h4-size); font-weight: var(--text-h4-weight); line-height: var(--text-h4-line-height); margin-bottom: 8px; }
 .dsb-modal p { color: var(--color-text-muted); font-size: var(--font-size-sm); }
 .dsb-modal .dsb-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
-.dsb-tooltip { display: inline-block; position: relative; background: var(--color-bg-inverse); color: var(--color-text-inverse); font-size: var(--font-size-xs); padding: 6px var(--tooltip-padding-x); border-radius: var(--tooltip-radius); box-shadow: var(--shadow-2); }
+.dsb-tooltip { display: inline-block; position: relative; background: var(--color-bg-inverse); color: var(--color-text-inverse); font-size: var(--font-size-xs); padding: 6px var(--tooltip-padding-x); border-radius: var(--tooltip-radius); box-shadow: var(--tooltip-shadow); }
 .dsb-tooltip::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: inherit; transform: translateX(-50%) rotate(45deg); }
 .dsb-avatar { width: var(--avatar-size); height: var(--avatar-size); border-radius: var(--avatar-radius); background: var(--color-action-subtle); color: var(--color-text-link); display: inline-grid; place-items: center; font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); flex: none; }
 .dsb-progress { height: var(--progress-height); background: var(--color-bg-sunken); border-radius: 999px; overflow: hidden; width: 100%; min-width: 160px; }
@@ -955,7 +955,7 @@ const LIB = {
     anatomy: ['Track', 'Thumb', 'Label'], variants: ['default'], sizes: ['md'], states: ['default', 'focus', 'disabled'],
     a11y: 'Use role="switch" with aria-checked, or a checkbox styled as a switch. The label must describe the setting, not the state.',
     props: [['checked', 'boolean', 'false', 'On or off'], ['label', 'string', '—', 'Setting name'], ['disabled', 'boolean', 'false', 'Blocks changes']],
-    fields: [['width', 'Track width', 'px'], ['height', 'Track height', 'px']], defaults: { width: 40, height: 22 },
+    fields: [['width', 'Track width', 'px'], ['height', 'Track height', 'px'], ['shadow', 'Thumb shadow', 'shadow']], defaults: { width: 40, height: 22, shadow: '1' },
     do: 'Use for settings that apply instantly.', dont: 'Don\'t use inside forms that need a Save button; use a checkbox.'
   },
   badge: {
@@ -987,7 +987,7 @@ const LIB = {
     anatomy: ['Tab list', 'Tab', 'Selected indicator', 'Panel'], variants: ['default'], sizes: ['md'], states: ['default'],
     a11y: 'role="tablist", "tab" and "tabpanel"; arrow keys move between tabs; aria-selected on the active tab.',
     props: [['items', 'Tab[]', '[]', 'Tabs'], ['value', 'string', '—', 'Selected tab']],
-    fields: [['style', 'Style', 'select', ['underline', 'pill']], ['indicatorWidth', 'Indicator thickness', 'px']], defaults: { style: 'underline', indicatorWidth: 2 },
+    fields: [['style', 'Style', 'select', ['underline', 'pill']], ['indicatorWidth', 'Indicator thickness', 'px'], ['shadow', 'Selected tab shadow', 'shadow']], defaults: { style: 'underline', indicatorWidth: 2, shadow: '1' },
     do: 'Use short labels, 2–6 tabs.', dont: 'Don\'t use tabs for sequential steps; use a stepper.'
   },
   modal: {
@@ -1003,7 +1003,7 @@ const LIB = {
     anatomy: ['Container', 'Text', 'Arrow'], variants: ['default'], sizes: ['md'], states: ['default'],
     a11y: 'Show on hover and keyboard focus; link with aria-describedby; dismiss with Escape. Never put essential information only in a tooltip.',
     props: [['content', 'string', '—', 'Hint text'], ['placement', "'top' | 'bottom' | 'left' | 'right'", "'top'", 'Position']],
-    fields: [['radius', 'Corner radius', 'radius'], ['paddingX', 'Horizontal padding', 'px']], defaults: { radius: 'sm', paddingX: 8 },
+    fields: [['radius', 'Corner radius', 'radius'], ['paddingX', 'Horizontal padding', 'px'], ['shadow', 'Elevation', 'shadow']], defaults: { radius: 'sm', paddingX: 8, shadow: '2' },
     do: 'Use for icon-only buttons and short clarifications.', dont: 'Don\'t put links or actions inside tooltips.'
   },
   avatar: {
@@ -1194,6 +1194,12 @@ function shadowLayers(intensity, colorHex, dark) {
   };
 }
 const shadowCss = layers => layers.length ? layers.map(l => `${l.x}px ${l.y}px ${l.blur}px ${l.spread}px ${l.color}`).join(', ') : 'none';
+const shadowLevel = value => String(value).split('.').pop();
+function shadowLayersFor(T, mode, value) {
+  const key = String(value);
+  if (key.startsWith('primary.')) return T.shadow.primary[mode][key.slice('primary.'.length)];
+  return T.shadow[mode][key];
+}
 
 function buildTokens(sys) {
   const pal = {}, pinned = {};
@@ -1213,7 +1219,14 @@ function buildTokens(sys) {
   });
   const space = {};
   SPACE_KEYS.forEach(k => { space[k] = Number(k) * sys.spacing.base; });
-  const shadow = { light: shadowLayers(sys.shadow.intensity, pal.neutral[950], false), dark: shadowLayers(sys.shadow.intensity, '#000000', true) };
+  const shadow = {
+    light: shadowLayers(sys.shadow.intensity, pal.neutral[950], false),
+    dark: shadowLayers(sys.shadow.intensity, '#000000', true),
+    primary: {
+      light: shadowLayers(sys.shadow.intensity, pal.primary[950], false),
+      dark: shadowLayers(sys.shadow.intensity, pal.primary[950], true)
+    }
+  };
   const comp = {};
   COMP_KEYS.forEach(c => {
     comp[c] = {};
@@ -1222,7 +1235,7 @@ function buildTokens(sys) {
       let css, ref = null, raw = v;
       if (t === 'radius') { ref = `radius.${v}`; css = `var(--radius-${v})`; raw = (sys.radius[v] >= 9999 ? 9999 : sys.radius[v]) + 'px'; }
       else if (t === 'weight') { ref = `font.weight.${v}`; css = `var(--font-weight-${v})`; raw = ty.weights[v]; }
-      else if (t === 'shadow') { ref = `shadow.${v}`; css = `var(--shadow-${v})`; raw = `shadow.${v}`; }
+      else if (t === 'shadow') { ref = `shadow.${v}`; css = `var(--shadow-${String(v).replace(/\./g, '-')})`; raw = ref; }
       else if (t === 'px') { css = `${v}px`; raw = `${v}px`; }
       else { css = String(v); raw = v; }
       comp[c][k] = { type: t, value: v, ref, css, raw };
@@ -1252,7 +1265,10 @@ function cssDecls(sys, T, mode, { refs = true, include = 'all' } = {}) {
     add('--color-base-white', '#ffffff'); add('--color-base-black', '#000000');
   }
   SEM_NAMES.forEach(n => add(`--color-${kebab(n)}`, semRef(n)));
-  SHADOW_KEYS.forEach(k => add(`--shadow-${k}`, shadowCss(T.shadow[mode][k])));
+  SHADOW_KEYS.forEach(k => {
+    add(`--shadow-${k}`, shadowCss(T.shadow[mode][k]));
+    add(`--shadow-primary-${k}`, shadowCss(T.shadow.primary[mode][k]));
+  });
   if (include !== 'all') return out;
   const ty = sys.typography;
   add('--font-heading', T.fonts.heading); add('--font-body', T.fonts.body); add('--font-mono', T.fonts.mono);
@@ -1505,7 +1521,10 @@ function exportSCSS(sys, T) {
   WEIGHT_KEYS.forEach(k => lines.push(`$font-weight-${k}: ${sys.typography.weights[k]};`));
   SPACE_KEYS.forEach(k => lines.push(`$space-${k}: ${T.space[k]}px;`));
   RADIUS_KEYS.forEach(k => lines.push(`$radius-${k}: ${sys.radius[k]}px;`));
-  SHADOW_KEYS.forEach(k => lines.push(`$shadow-${k}: var(--shadow-${k});`));
+  SHADOW_KEYS.forEach(k => {
+    lines.push(`$shadow-${k}: var(--shadow-${k});`);
+    lines.push(`$shadow-primary-${k}: var(--shadow-primary-${k});`);
+  });
   ['fast', 'base', 'slow'].forEach(k => lines.push(`$duration-${k}: ${sys.motion[k]}ms;`));
   Object.entries(T.easing).forEach(([k, v]) => lines.push(`$ease-${k}: cubic-bezier(${v.join(', ')});`));
   lines.push('', '$breakpoints: (' + Object.entries(sys.layout.bp).map(([k, v]) => `'${k}': ${v}px`).join(', ') + ');');
@@ -1532,7 +1551,10 @@ function exportTailwind(sys, T) {
         fontWeight: Object.fromEntries(WEIGHT_KEYS.map(k => [k, String(sys.typography.weights[k])])),
         spacing: Object.fromEntries(SPACE_KEYS.map(k => [k, `${T.space[k]}px`])),
         borderRadius: Object.fromEntries(RADIUS_KEYS.map(k => [k, `var(--radius-${k})`])),
-        boxShadow: Object.fromEntries(SHADOW_KEYS.map(k => [k, `var(--shadow-${k})`])),
+        boxShadow: Object.fromEntries([
+          ...SHADOW_KEYS.map(k => [k, `var(--shadow-${k})`]),
+          ...SHADOW_KEYS.map(k => [`primary-${k}`, `var(--shadow-primary-${k})`])
+        ]),
         transitionDuration: { fast: `${sys.motion.fast}ms`, base: `${sys.motion.base}ms`, slow: `${sys.motion.slow}ms` },
         transitionTimingFunction: Object.fromEntries(Object.entries(T.easing).map(([k, v]) => [k, `cubic-bezier(${v.join(', ')})`])),
         screens: Object.fromEntries(Object.entries(sys.layout.bp).map(([k, v]) => [k, `${v}px`])),
@@ -1554,14 +1576,21 @@ function tokenObject(sys, T) {
     size: Object.fromEntries(Object.entries(sys.sizing).map(([k, v]) => [k, `${v}px`])),
     radius: Object.fromEntries(RADIUS_KEYS.map(k => [k, `${sys.radius[k]}px`])),
     border: { width: { thin: `${sys.border.thin}px`, thick: `${sys.border.thick}px` }, focusRing: { width: `${sys.border.focusWidth}px`, offset: `${sys.border.focusOffset}px` } },
-    shadow: { light: Object.fromEntries(SHADOW_KEYS.map(k => [k, shadowCss(T.shadow.light[k])])), dark: Object.fromEntries(SHADOW_KEYS.map(k => [k, shadowCss(T.shadow.dark[k])])) },
+    shadow: {
+      light: Object.fromEntries(SHADOW_KEYS.map(k => [k, shadowCss(T.shadow.light[k])])),
+      dark: Object.fromEntries(SHADOW_KEYS.map(k => [k, shadowCss(T.shadow.dark[k])])),
+      primary: {
+        light: Object.fromEntries(SHADOW_KEYS.map(k => [k, shadowCss(T.shadow.primary.light[k])])),
+        dark: Object.fromEntries(SHADOW_KEYS.map(k => [k, shadowCss(T.shadow.primary.dark[k])]))
+      }
+    },
     opacity: { ...sys.opacity },
     duration: { fast: `${sys.motion.fast}ms`, base: `${sys.motion.base}ms`, slow: `${sys.motion.slow}ms` },
     easing: Object.fromEntries(Object.entries(T.easing).map(([k, v]) => [k, `cubic-bezier(${v.join(', ')})`])),
     breakpoint: Object.fromEntries(Object.entries(sys.layout.bp).map(([k, v]) => [k, `${v}px`])),
     grid: { columns: sys.layout.columns, gutter: `${sys.layout.gutter}px`, margin: `${sys.layout.margin}px`, container: `${sys.layout.container}px` },
     zIndex: { ...sys.zIndex },
-    component: Object.fromEntries(COMP_KEYS.map(c => [c, Object.fromEntries(Object.entries(T.comp[c]).map(([k, f]) => [k, f.type === 'shadow' ? shadowCss(T.shadow.light[f.value]) : f.raw]))]))
+    component: Object.fromEntries(COMP_KEYS.map(c => [c, Object.fromEntries(Object.entries(T.comp[c]).map(([k, f]) => [k, f.type === 'shadow' ? shadowCss(shadowLayersFor(T, 'light', f.value)) : f.raw]))]))
   };
 }
 function exportTS(sys, T) {
@@ -1596,7 +1625,14 @@ function exportDTCG(sys, T) {
     size: Object.fromEntries(Object.entries(sys.sizing).map(([k, v]) => [kebab(k), D(`${v}px`)])),
     radius: Object.fromEntries(RADIUS_KEYS.map(k => [k, D(`${sys.radius[k]}px`)])),
     border: { width: { thin: D(`${sys.border.thin}px`), thick: D(`${sys.border.thick}px`) }, focus: { width: D(`${sys.border.focusWidth}px`), offset: D(`${sys.border.focusOffset}px`), color: { $type: 'color', $value: '{semantic.light.border.focus}' } } },
-    shadow: { light: Object.fromEntries(SHADOW_KEYS.filter(k => k !== '0').map(k => [k, shadowTok(T.shadow.light[k])])), dark: Object.fromEntries(SHADOW_KEYS.filter(k => k !== '0').map(k => [k, shadowTok(T.shadow.dark[k])])) },
+    shadow: {
+      light: Object.fromEntries(SHADOW_KEYS.filter(k => k !== '0').map(k => [k, shadowTok(T.shadow.light[k])])),
+      dark: Object.fromEntries(SHADOW_KEYS.filter(k => k !== '0').map(k => [k, shadowTok(T.shadow.dark[k])])),
+      primary: {
+        light: Object.fromEntries(SHADOW_KEYS.filter(k => k !== '0').map(k => [k, shadowTok(T.shadow.primary.light[k])])),
+        dark: Object.fromEntries(SHADOW_KEYS.filter(k => k !== '0').map(k => [k, shadowTok(T.shadow.primary.dark[k])]))
+      }
+    },
     opacity: Object.fromEntries(Object.entries(sys.opacity).map(([k, v]) => [k, { $type: 'number', $value: v }])),
     duration: Object.fromEntries(['fast', 'base', 'slow'].map(k => [k, { $type: 'duration', $value: `${sys.motion[k]}ms` }])),
     easing: Object.fromEntries(Object.entries(T.easing).map(([k, v]) => [k, { $type: 'cubicBezier', $value: v }])),
@@ -1605,7 +1641,12 @@ function exportDTCG(sys, T) {
     component: Object.fromEntries(COMP_KEYS.filter(c => LIB[c].fields.length).map(c => [c, Object.fromEntries(Object.entries(T.comp[c]).map(([k, f]) => {
       if (f.type === 'radius') return [kebab(k), { $type: 'dimension', $value: `{radius.${f.value}}` }];
       if (f.type === 'weight') return [kebab(k), { $type: 'fontWeight', $value: `{font.weight.${f.value}}` }];
-      if (f.type === 'shadow') return [kebab(k), f.value === '0' ? { $type: 'string', $value: 'none' } : { $type: 'shadow', $value: `{shadow.light.${f.value}}` }];
+      if (f.type === 'shadow') {
+        const value = String(f.value);
+        if (shadowLevel(value) === '0') return [kebab(k), { $type: 'string', $value: 'none' }];
+        const ref = value.startsWith('primary.') ? `{shadow.primary.light.${shadowLevel(value)}}` : `{shadow.light.${value}}`;
+        return [kebab(k), { $type: 'shadow', $value: ref }];
+      }
       if (f.type === 'px') return [kebab(k), D(`${f.value}px`)];
       return [kebab(k), { $type: 'string', $value: String(f.value) }];
     }))]))
@@ -1830,7 +1871,10 @@ function exportMarkdown(sys, T, V) {
   p('');
   p('| Token | CSS variable | Light | Dark |');
   p('|---|---|---|---|');
-  SHADOW_KEYS.forEach(k => p(`| shadow.${k} | --shadow-${k} | ${mdc(shadowCss(T.shadow.light[k]))} | ${mdc(shadowCss(T.shadow.dark[k]))} |`));
+  SHADOW_KEYS.forEach(k => {
+    p(`| shadow.${k} | --shadow-${k} | ${mdc(shadowCss(T.shadow.light[k]))} | ${mdc(shadowCss(T.shadow.dark[k]))} |`);
+    p(`| shadow.primary.${k} | --shadow-primary-${k} | ${mdc(shadowCss(T.shadow.primary.light[k]))} | ${mdc(shadowCss(T.shadow.primary.dark[k]))} |`);
+  });
   p('');
 
   p('## Opacity');
@@ -1887,7 +1931,7 @@ function exportMarkdown(sys, T, V) {
       lib.fields.forEach(([k, label]) => {
         const f = T.comp[c][k];
         const tok = f.ref || (f.type === 'px' ? `${f.value}px` : String(f.value));
-        const resolved = f.type === 'shadow' ? shadowCss(T.shadow.light[f.value]) : f.type === 'radius' ? pxOrFull(sys.radius[f.value]) : f.raw;
+        const resolved = f.type === 'shadow' ? shadowCss(shadowLayersFor(T, 'light', f.value)) : f.type === 'radius' ? pxOrFull(sys.radius[f.value]) : f.raw;
         p(`| ${mdc(label)} | --${c}-${kebab(k)} | ${mdc(tok)} | ${mdc(resolved)} |`);
       });
       p('');
@@ -2526,7 +2570,7 @@ function dsPanels(inner, opts = {}) {
 
 /* ---------------- sections ---------------- */
 function countTokens(s, T) {
-  return PALETTE_KEYS.length * STEPS.length + 2 + SEM_NAMES.length * 2 + SIZE_KEYS.length + WEIGHT_KEYS.length + 3 + TEXT_STYLES.length + SPACE_KEYS.length + Object.keys(s.sizing).length + RADIUS_KEYS.length + 4 + SHADOW_KEYS.length * 2 + Object.keys(s.opacity).length + 7 + Object.keys(s.layout.bp).length + Object.keys(s.zIndex).length + COMP_KEYS.reduce((a, c) => a + LIB[c].fields.length, 0);
+  return PALETTE_KEYS.length * STEPS.length + 2 + SEM_NAMES.length * 2 + SIZE_KEYS.length + WEIGHT_KEYS.length + 3 + TEXT_STYLES.length + SPACE_KEYS.length + Object.keys(s.sizing).length + RADIUS_KEYS.length + 4 + SHADOW_KEYS.length * 4 + Object.keys(s.opacity).length + 7 + Object.keys(s.layout.bp).length + Object.keys(s.zIndex).length + COMP_KEYS.reduce((a, c) => a + LIB[c].fields.length, 0);
 }
 function overviewView() {
   const s = cur(), T = tokens(), V = vres();
@@ -2657,10 +2701,10 @@ function shapeView() {
 }
 function elevationView() {
   const s = cur();
-  const boxes = SHADOW_KEYS.map(k => `<div class="shadow-demo" style="background:var(--color-bg-raised);box-shadow:var(--shadow-${k});color:var(--color-text-muted)">shadow.${k}</div>`).join('');
-  return head('Elevation', 'Six shadow levels for surfaces that sit above the page: 1 for cards, 2 for dropdowns, 4 for toasts, 5 for dialogs. Dark mode uses deeper shadows automatically.') +
+  const shadowSet = (name, prefix) => `<div class="panel"><h2>${name}</h2>${dsPanels(`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%">${SHADOW_KEYS.map(k => `<div class="shadow-demo" style="background:var(--color-bg-raised);box-shadow:var(--shadow-${prefix ? `${prefix}-` : ''}${k});color:var(--color-text-muted)">shadow.${prefix ? `${prefix}.` : ''}${k}</div>`).join('')}</div>`, { style: 'padding:32px' })}</div>`;
+  return head('Elevation', 'Six elevation levels are available with neutral or primary-tinted shadows. Level 1 suits cards, 2 dropdowns, 4 toasts and 5 dialogs; dark mode uses deeper shadows automatically.') +
     `<div class="panel"><h2>Shadow strength</h2><div class="row"><input class="range" type="range" min="0.3" max="2" step="0.1" data-bind="shadow.intensity" data-type="number" value="${s.shadow.intensity}" aria-label="Shadow intensity"><span class="mono" data-live="intensity">${s.shadow.intensity}×</span></div></div>
-    ${dsPanels(`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%">${boxes}</div>`, { style: 'padding:32px' })}`;
+    <div class="grid g2">${shadowSet('Neutral shadows', '')}${shadowSet('Primary-tinted shadows', 'primary')}</div>`;
 }
 function motionView() {
   const s = cur();
@@ -2689,7 +2733,7 @@ function compField(c, [k, label, type, options]) {
   const path = `components.${c}.${k}`;
   if (type === 'radius') return field(label, `<select class="select" data-bind="${path}">${RADIUS_KEYS.map(r => opt(r, `${r} · ${cur().radius[r] >= 9999 ? 'pill' : cur().radius[r] + 'px'}`, v)).join('')}</select>`);
   if (type === 'weight') return field(label, `<select class="select" data-bind="${path}">${WEIGHT_KEYS.map(w => opt(w, `${w} · ${cur().typography.weights[w]}`, v)).join('')}</select>`);
-  if (type === 'shadow') return field(label, `<select class="select" data-bind="${path}">${SHADOW_KEYS.map(sh => opt(sh, `shadow.${sh}`, v)).join('')}</select>`);
+  if (type === 'shadow') return field(label, `<select class="select" data-bind="${path}">${SHADOW_KEYS.map(sh => opt(sh, `shadow.${sh}`, v)).join('')}${SHADOW_KEYS.map(sh => opt(`primary.${sh}`, `shadow.primary.${sh}`, v)).join('')}</select>`);
   if (type === 'select') return field(label, `<select class="select" data-bind="${path}" data-rerender>${options.map(o => opt(o, o, v)).join('')}</select>`);
   return field(label + ' (px)', num(path, v, 'min="0" max="800"'));
 }

@@ -45,7 +45,7 @@ select.dsb-input { appearance: none; padding-right: 36px; border-radius: var(--s
 .dsb-check.is-disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .dsb-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--color-text-default); }
 .dsb-switch input { appearance: none; margin: 0; width: var(--switch-width); height: var(--switch-height); border-radius: 999px; background: var(--color-border-strong); position: relative; cursor: pointer; flex: none; transition: background-color var(--duration-base) var(--ease-standard); }
-.dsb-switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: calc(var(--switch-height) - 4px); height: calc(var(--switch-height) - 4px); border-radius: 50%; background: #fff; box-shadow: var(--shadow-1); transition: transform var(--duration-base) var(--ease-standard); }
+.dsb-switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: calc(var(--switch-height) - 4px); height: calc(var(--switch-height) - 4px); border-radius: 50%; background: #fff; box-shadow: var(--switch-shadow); transition: transform var(--duration-base) var(--ease-standard); }
 .dsb-switch input:checked { background: var(--color-action-primary); }
 .dsb-switch input:checked::after { transform: translateX(calc(var(--switch-width) - var(--switch-height))); }
 .dsb-switch input:focus-visible, .dsb-switch.is-focus input { outline: var(--focus-ring-width) solid var(--color-border-focus); outline-offset: var(--focus-ring-offset); }
@@ -72,13 +72,13 @@ select.dsb-input { appearance: none; padding-right: 36px; border-radius: var(--s
 .dsb-tab.is-selected { color: var(--color-text-default); border-bottom-color: var(--color-action-primary); }
 .dsb-tabs--pill { border: 0; background: var(--color-bg-sunken); padding: 4px; border-radius: var(--radius-lg); display: inline-flex; }
 .dsb-tabs--pill .dsb-tab { border: 0; margin: 0; border-radius: var(--radius-md); padding: 6px 12px; }
-.dsb-tabs--pill .dsb-tab.is-selected { background: var(--color-bg-raised); box-shadow: var(--shadow-1); }
+.dsb-tabs--pill .dsb-tab.is-selected { background: var(--color-bg-raised); box-shadow: var(--tabs-shadow); }
 .dsb-backdrop { background: color-mix(in srgb, var(--color-bg-overlay) calc(var(--opacity-overlay) * 100%), transparent); padding: 28px; border-radius: var(--radius-lg); display: grid; place-items: center; width: 100%; }
 .dsb-modal { background: var(--color-bg-raised); border-radius: var(--modal-radius); box-shadow: var(--modal-shadow); padding: var(--modal-padding); width: min(100%, var(--modal-width)); color: var(--color-text-default); text-align: left; }
 .dsb-modal h3 { font-family: var(--text-h4-family); font-size: var(--text-h4-size); font-weight: var(--text-h4-weight); line-height: var(--text-h4-line-height); margin-bottom: 8px; }
 .dsb-modal p { color: var(--color-text-muted); font-size: var(--font-size-sm); }
 .dsb-modal .dsb-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
-.dsb-tooltip { display: inline-block; position: relative; background: var(--color-bg-inverse); color: var(--color-text-inverse); font-size: var(--font-size-xs); padding: 6px var(--tooltip-padding-x); border-radius: var(--tooltip-radius); box-shadow: var(--shadow-2); }
+.dsb-tooltip { display: inline-block; position: relative; background: var(--color-bg-inverse); color: var(--color-text-inverse); font-size: var(--font-size-xs); padding: 6px var(--tooltip-padding-x); border-radius: var(--tooltip-radius); box-shadow: var(--tooltip-shadow); }
 .dsb-tooltip::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: inherit; transform: translateX(-50%) rotate(45deg); }
 .dsb-avatar { width: var(--avatar-size); height: var(--avatar-size); border-radius: var(--avatar-radius); background: var(--color-action-subtle); color: var(--color-text-link); display: inline-grid; place-items: center; font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); flex: none; }
 .dsb-progress { height: var(--progress-height); background: var(--color-bg-sunken); border-radius: 999px; overflow: hidden; width: 100%; min-width: 160px; }
